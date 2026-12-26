@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dolaby Store - دولابي ستور | أزياء شتوي وحريمي</title>
+  <style>
+    :root {
+      --primary: #1f1f1f;
+      --accent: #c59d5f;
+      --accent-dark: #a67f42;
+      --bg: #f8f6f2;
+      --card: #ffffff;
+      --text: #222;
+      --muted: #666;
+      --whatsapp: #25D366;
+      --whatsapp-dark: #1da851;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      padding-bottom: 90px;
+    }
+
+    header {
+      background: var(--primary);
+      color: #fff;
+      padding: 16px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: 3px solid var(--accent);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+    }
+
+    .header-content {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .brand h1 {
+      font-size: 1.35rem;
+      color: var(--accent);
+      letter-spacing: 0.5px;
+    }
+
+    .brand p {
+      font-size: 0.8rem;
+      opacity: 0.85;
+    }
+
+    .cart-btn {
+      background: var(--accent);
+      color: #111;
+      border: none;
+      padding: 9px 15px;
+      border-radius: 999px;
+      font-weight: bold;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .cart-count {
+      background: var(--primary);
+      color: #fff;
+      border-radius: 50%;
+      padding: 2px 7px;
+      font-size: 0.78rem;
+    }
+
+    .hero {
+      max-width: 1100px;
+      margin: 20px auto;
+      padding: 0 16px;
+      text-align: center;
+    }
+
+    .hero-box {
+      background: #fff;
+      border-radius: 16px;
+      padding: 22px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
+      border: 1px solid #eadfcd;
+    }
+
+    .hero-box h2 {
+      color: var(--primary);
+      margin-bottom: 8px;
+      font-size: 1.3rem;
+    }
+
+    .hero-box p {
+      color: var(--muted);
+      font-size: 0.95rem;
+      line-height: 1.6;
+    }
+
+    .filters {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 16px;
+    }
+
+    .filter-btn {
+      border: 1px solid var(--accent);
+      background: #fff;
+      color: var(--primary);
+      padding: 7px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      font-weight: 600;
+      transition: 0.2s;
+    }
+
+    .filter-btn.active,
+    .filter-btn:hover {
+      background: var(--primary);
+      color: var(--accent);
+      border-color: var(--primary);
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 20px auto;
+      padding: 0 16px;
+    }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+      display: flex;
+      flex-direction: column;
+      border: 1px solid #ebe3d5;
+    }
+
+    .card-img {
+      height: 185px;
+      background: linear-gradient(135deg, #2c2c2c, #4a4031);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3rem;
+      position: relative;
+    }
+
+    .badge {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: var(--accent);
+      color: #111;
+      font-size: 0.72rem;
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-weight: bold;
+    }
+
+    .card-body {
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+    }
+
+    .card-title {
+      font-size: 1rem;
+      font-weight: bold;
+    }
+
+    .card-desc {
+      font-size: 0.82rem;
+      color: var(--muted);
+      line-height: 1.4;
+      flex: 1;
+    }
+
+    .card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 6px;
+    }
+
+    .price {
+      font-size: 1.05rem;
+      font-weight: bold;
+      color: var(--accent-dark);
+    }
+
+    .add-btn {
+      background: var(--primary);
+      color: var(--accent);
+      border: none;
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .add-btn:hover {
+      background: #000;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 30px;
+      padding: 16px;
+      color: var(--muted);
+      font-size: 0.85rem;
+      line-height: 1.8;
+    }
+
+    /* نافذة السلة */
+    .cart-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.55);
+      z-index: 200;
+      justify-content: center;
+      align-items: flex-end;
+    }
+
+    .cart-modal.open {
+      display: flex;
+    }
+
+    .cart-box {
+      background: #fff;
+      width: 100%;
+      max-width: 500px;
+      max-height: 85vh;
+      border-radius: 20px 20px 0 0;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      overflow-y: auto;
+    }
+
+    .cart-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #eee;
+      padding-bottom: 10px;
+    }
+
+    .close-btn {
+      background: none;
+      border: none;
+      font-size: 1.4rem;
+      cursor: pointer;
+      color: #555;
+    }
+
+    .cart-items {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #fafafa;
+      padding: 10px;
+      border-radius: 10px;
+      border: 1px solid #eee;
+    }
+
+    .qty-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .qty-btn {
+      width: 26px;
+      height: 26px;
+      border: none;
+      border-radius: 6px;
+      background: #eee;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .customer-info input,
+    .customer-info textarea {
+      width: 100%;
+      padding: 10px;
+      margin-top: 8px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      font-size: 0.9rem;
+    }
+
+    .total-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 1.1rem;
+      font-weight: bold;
+      padding-top: 8px;
+      border-top: 1px solid #eee;
+    }
+
+    .whatsapp-btn {
+      background: var(--whatsapp);
+      color: #fff;
+      border: none;
+      padding: 13px;
+      border-radius: 12px;
+      font-size: 1rem;
+      font-weight: bold;
+      cursor: pointer;
+      width: 100%;
+    }
+
+    .whatsapp-btn:hover {
+      background: var(--whatsapp-dark);
+    }
+
+    .empty-msg {
+      text-align: center;
+      color: var(--muted);
+      padding: 20px 0;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-content">
+      <div class="brand">
+        <h1>Dolaby Store</h1>
+        <p>دولابي ستور | أوسيم - الجيزة</p>
+      </div>
+      <button class="cart-btn" onclick="toggleCart()">
+        🛒 السلة <span class="cart-count" id="cartCount">0</span>
+      </button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-box">
+      <h2>أحدث كوليكشن شتوي من دولابي ستور ✨</h2>
+      <p>اختاري موديلك المفضل واضيفيه للسلة، وابعتي الأوردر جاهز على واتساب لتأكيد المقاس والشحن لجميع محافظات مصر.</p>
+      <div class="filters">
+        <button class="filter-btn active" onclick="filterProducts('all', this)">الكل</button>
+        <button class="filter-btn" onclick="filterProducts('coats', this)">معاطف وجواكت</button>
+        <button class="filter-btn" onclick="filterProducts('sets', this)">أطقم كاملة</button>
+        <button class="filter-btn" onclick="filterProducts('new', this)">وصل حديثاً</button>
+      </div>
+    </div>
+  </section>
+
+  <main class="container">
+    <div class="products-grid" id="productsGrid"></div>
+  </main>
+
+  <footer>
+    <p>📍 أوسيم، الجيزة — متاح شحن لكل المحافظات</p>
+    <p>📞 واتساب وتواصل: 01101000329</p>
+  </footer>
+
+  <!-- نافذة السلة -->
+  <div class="cart-modal" id="cartModal" onclick="if(event.target === this) toggleCart()">
+    <div class="cart-box">
+      <div class="cart-header">
+        <h3>سلة الطلبات</h3>
+        <button class="close-btn" onclick="toggleCart()">✕</button>
+      </div>
+      <div class="cart-items" id="cartItems"></div>
+      <div class="total-row">
+        <span>الإجمالي:</span>
+        <span id="cartTotal">0 ج.م</span>
+      </div>
+      <div class="customer-info">
+        <input type="text" id="customerName" placeholder="الاسم بالكامل" />
+        <input type="text" id="customerPhone" placeholder="رقم الموبايل" />
+        <textarea id="customerAddress" rows="2" placeholder="المحافظة / العنوان / المقاس المطلوب"></textarea>
+      </div>
+      <button class="whatsapp-btn" onclick="sendToWhatsApp()">
+        إرسال الطلب عبر واتساب 💬
+      </button>
+    </div>
+  </div>
+
+  <script>
+    const WHATSAPP_NUMBER = "201101000329";
+
+    const products = [
+      {
+        id: 1,
+        name: "معطف شتوي طويل (أحمر كلاسيك)",
+        category: "coats",
+        price: 750,
+        emoji: "🧥",
+        badge: "Winter Collection",
+        desc: "تصميم شتوي أنيق بخامة ثقيلة ودافية، متوفر بمقاسات متعددة."
+      },
+      {
+        id: 2,
+        name: "طقم كاجوال شتوي 3 قطع",
+        category: "sets",
+        price: 890,
+        emoji: "✨",
+        badge: "الأكثر طلباً",
+        desc: "طقم عصري متناسق الألوان مناسب للخروجات اليومية."
+      },
+      {
+        id: 3,
+        name: "جاكيت شتوي كحلي/نبيتي",
+        category: "coats",
+        price: 680,
+        emoji: "❄️",
+        badge: "جديد",
+        desc: "قصة مريحة وخامة عالية الجودة بتقفيل ممتاز."
+      },
+      {
+        id: 4,
+        name: "بلوزة/توب شتوي تريندي",
+        category: "new",
+        price: 390,
+        emoji: "👚",
+        badge: "وصل حديثاً",
+        desc: "ألوان شتوية شيك تناسب كل الاستايلات."
+      }
+    ];
+
+    let cart = [];
+
+    function renderProducts(list) {
+      const grid = document.getElementById("productsGrid");
+      grid.innerHTML = list.map(p => `
+        <div class="card">
+          <div class="card-img">
+            <span class="badge">${p.badge}</span>
+            ${p.emoji}
+          </div>
+          <div class="card-body">
+            <div class="card-title">${p.name}</div>
+            <div class="card-desc">${p.desc}</div>
+            <div class="card-footer">
+              <span class="price">${p.price} ج.م</span>
+              <button class="add-btn" onclick="addToCart(${p.id})">أضف للسلة</button>
+            </div>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function filterProducts(cat, btn) {
+      document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      if (cat === "all") {
+        renderProducts(products);
+      } else {
+        renderProducts(products.filter(p => p.category === cat));
+      }
+    }
+
+    function addToCart(id) {
+      const existing = cart.find(item => item.id === id);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        const product = products.find(p => p.id === id);
+        cart.push({ ...product, qty: 1 });
+      }
+      updateCartUI();
+    }
+
+    function changeQty(id, delta) {
+      const item = cart.find(i => i.id === id);
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) {
+        cart = cart.filter(i => i.id !== id);
+      }
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      const count = cart.reduce((sum, i) => sum + i.qty, 0);
+      const total = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
+      document.getElementById("cartCount").textContent = count;
+      document.getElementById("cartTotal").textContent = total + " ج.م";
+
+      const itemsDiv = document.getElementById("cartItems");
+      if (cart.length === 0) {
+        itemsDiv.innerHTML = `<div class="empty-msg">السلة فاضية حالياً</div>`;
+        return;
+      }
+
+      itemsDiv.innerHTML = cart.map(item => `
+        <div class="cart-item">
+          <div>
+            <strong>${item.name}</strong><br/>
+            <small>${item.price} ج.م × ${item.qty} = ${item.price * item.qty} ج.م</small>
+          </div>
+          <div class="qty-controls">
+            <button class="qty-btn" onclick="changeQty(${item.id}, -1)">-</button>
+            <span>${item.qty}</span>
+            <button class="qty-btn" onclick="changeQty(${item.id}, 1)">+</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function toggleCart() {
+      document.getElementById("cartModal").classList.toggle("open");
+    }
+
+    function sendToWhatsApp() {
+      if (cart.length === 0) {
+        alert("من فضلك أضف منتج واحد على الأقل للسلة.");
+        return;
+      }
+      const name = document.getElementById("customerName").value.trim() || "غير محدد";
+      const phone = document.getElementById("customerPhone").value.trim() || "غير محدد";
+      const address = document.getElementById("customerAddress").value.trim() || "غير محدد";
+      const total = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
+
+      let message = `السلام عليكم، أرغب في تأكيد الطلب التالي من Dolaby Store:\n\n`;
+      cart.forEach(item => {
+        message += `- ${item.name} (الكمية: ${item.qty}) = ${item.price * item.qty} ج.م\n`;
+      });
+      message += `\n💰 الإجمالي: ${total} ج.م\n`;
+      message += `👤 الاسم: ${name}\n`;
+      message += `📞 الهاتف: ${phone}\n`;
+      message += `📍 العنوان والمقاسات: ${address}`;
+
+      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+      window.open(url, "_blank");
+    }
+
+    renderProducts(products);
+    updateCartUI();
+  </script>
+</body>
+</html>
